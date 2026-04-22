@@ -101,7 +101,7 @@ cd AzurLaneAutoScript
 1. 在终端中输入下列命令下载 `pixi.toml` 文件
 
 ```bash
-curl -O https://raw.githubusercontent.com/Dreamry2C/MAC-arm-conda-alas/master/pixi.toml
+curl -fsSL https://raw.githubusercontent.com/NEANC/MAC-arm-conda-alas/Pixi/pixi.toml -o pixi.toml
 ```
 
 > [!TIP]
@@ -115,35 +115,13 @@ curl -O https://raw.githubusercontent.com/Dreamry2C/MAC-arm-conda-alas/master/pi
 > [!WARNING]
 > 步骤 5-2 与 Caution 部分必须在虚拟环境中运行
 
-## 5. 创建并配置虚拟环境
+## 5. 创建虚拟环境
 
 1. 在 ALAS 目录下运行下列命令：
 
 ```bash
-conda env create -f environment.yml
+pixi install --manifest-path pixi.toml
 ```
-
-2. 如果部分依赖无法安装，出现类似 `No matching distribution found for XXX` 的报错:
-
-- 在命令行使用 `conda install <无法安装的包名>` 独立安装，例如 `conda install python-graphviz==0.8.4`
-  - 安装成功后，打开 `environment.yml` 文件，将对应依赖用 `#` 注释掉，例如 `#- python-graphviz==0.8.4`
-    - 保存后在终端运行下列命令
-
-    ```bash
-    conda env update --name alas --file environment.yml
-    ```
-
-> [!CAUTION]
-> 1. 更新至 macOS v15.4.1 版本后，虚拟环境出错(错误信息参照 [#4](https://github.com/Dreamry2C/MAC-arm-conda-alas/issues/4))，在终端激活虚拟环境后运行下列命令  
-> 2. 若还是出错，请尝试删除 [ALAS 虚拟环境](#附录-删除虚拟环境) 后重新执行 [步骤 5](#5-创建并配置虚拟环境)
-
-```bash
-# 安装指定版本的 libgfortran5
-conda install "libgfortran5>=14"
-```
-
-文献来源：
-[MacOS Sequoia 15.4.1 更新引发了重复 R 路径的错误](https://stackoverflow.com/a/79592182)
 
 ---
 
@@ -166,17 +144,17 @@ cp config/deploy.template-linux-cn.yaml config/deploy.yaml
 
 ## 7. 运行 ALAS
 
-1. 激活环境
-
-```bash
-# 激活 ALAS 虚拟环境
-conda activate alas
-```
-
-2. 进入脚本目录
+1. 进入脚本目录
 
 ```bash
 cd AzurLaneAutoScript
+```
+
+2. 激活环境
+
+```bash
+# 激活 ALAS 虚拟环境
+pixi shell --manifest-path pixi.toml
 ```
 
 3. 运行 GUI
@@ -215,7 +193,7 @@ python gui.py
 1. 在终端中输入下列命令下载 `run_alas.sh` 文件
 
 ```bash
-curl -O https://raw.githubusercontent.com/Dreamry2C/MAC-arm-conda-alas/master/run_alas.sh
+curl -fsSL https://raw.githubusercontent.com/NEANC/MAC-arm-conda-alas/Pixi/run_alas.sh -o run_alas.sh
 ```
 
 2. 根据注释修改 `run_alas.sh` 文件中的路径和环境变量配置
@@ -245,17 +223,12 @@ osascript -e 'tell application "Terminal" to set miniaturized of front window to
 # 激活环境变量
 # source ~/.zshrc
 
-# 初始化 Conda
-eval "$(conda shell.bash hook)"
-# 若激活失败，请注释/删除 eval "$(conda shell.bash hook)"，后尝试使用 conda init 来初始化 Conda
-# conda init
-
-# 激活 alas 环境
-conda activate alas
-
 # 切换到 ALAS 目录
 cd /Users/<yourname>/AzurLaneAutoScript
 # 手动修改该行中的路径为 ALAS 目录，例：/Users/Dreamry2C/AzurLaneAutoScript 或 /Users/NEANC/Downloads/AzurLaneAutoScript
+
+# 激活 ALAS 虚拟环境
+pixi shell --manifest-path pixi.toml
 
 # 延迟2秒后打开测览器访问 ALAS WEB GUI
 (sleep 2 && open http://127.0.0.1:22267) &
