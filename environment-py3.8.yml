@@ -1,0 +1,47 @@
+name: alas
+channels:
+  - conda-forge
+platforms:
+  - linux-64
+dependencies:
+  - python=3.8.10=h5837a98_1_cpython
+  - av=10.0.0=py38h846960b_3
+  - numpy=1.21.6=py38hce01f49_0
+  - scipy=1.10.1=py38h9d039d2_1
+  - pillow=9.3.0=py38h57d298f_2
+  - psutil=5.9.3=py38h5415f19_0
+  - pyyaml=6.0=py38h5415f19_4
+  - tqdm=4.64.1=py38h89c1867_0
+  - lz4=4.0.2=py38h373915f_0
+  - pyzmq=22.3.0=py38h0d5d23d_0
+  - openssl=1.1.1w=hd590300_0
+  - sqlite=3.41.2=h2797242_2
+  - pip=22.3.1=py38h89c1867_0
+  - setuptools=65.6.3=py38h89c1867_0
+  - wheel=0.38.4=py38h89c1867_0
+  - pip:
+    - opencv-python==4.5.5.62
+    - imageio==2.27.0
+    - adbutils==0.11.0
+    - uiautomator2==2.16.17
+    - uiautomator2cache==0.3.0.1
+    - wrapt==1.13.1
+    - retrying==1.3.3
+    - rich==11.2.0
+    - jellyfish==0.11.2
+    - inflection==0.5.1
+    - pydantic==1.9.2
+    - aiofiles==0.8.0
+    - prettytable==2.2.1
+    - anyio==1.3.1
+    - onepush==1.4.0
+    - pycryptodome==3.9.9
+    - pypresence==4.2.1
+    - cnocr==1.2.2
+    - mxnet==1.6.0
+    - pywebio==1.6.2
+    - starlette==0.14.2
+    - uvicorn==0.17.6
+    - websockets==10.4
+    - alas-webapp==0.3.7
+    - zerorpc==0.6.3
