@@ -98,7 +98,7 @@ cd AzurLaneAutoScript
 
 ## 4. 下载 pixi.toml 文件
 
-1. 在终端中输入下列命令下载 `pixi.toml` 文件
+1. 在 ALAS 目录中下载 `pixi.toml` 文件
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/NEANC/MAC-arm-conda-alas/Pixi/pixi.toml -o pixi.toml
@@ -108,9 +108,6 @@ curl -fsSL https://raw.githubusercontent.com/NEANC/MAC-arm-conda-alas/Pixi/pixi.
 > 若下载失败可使用国内源/代理加速，若均失败请阅读 [附录 配置 pixi.toml 文件](#附录-配置-pixitoml-文件)
 
 ---
-
-> [!IMPORTANT]
-> 如果部分依赖无法安装，请重复执行步骤 5-2
 
 > [!WARNING]
 > 步骤 5-2 与 Caution 部分必须在虚拟环境中运行
@@ -298,17 +295,14 @@ pixi --version
 ## 附录 删除虚拟环境
 
 ```bash
-# 退出虚拟环境
-conda deactivate
-
-# 查看虚拟环境列表
-conda env list
-
 # 删除 ALAS 虚拟环境
-conda remove -n  alas --all
+pixi clean --environment alas
 
 # 若重命名过 ALAS 虚拟环境，请自行参照下列命令自行删除虚拟环境
-conda remove -n 需要删除的环境名 --all
+pixi clean --environment <环境名称>
+
+# 删除所有虚拟环境
+pixi clean
 ```
 
 ---
@@ -335,23 +329,23 @@ channels = ["anaconda", "conda-forge"]
 platforms = ["osx-arm64"]
 
 [dependencies]
-python = "3.8.19"
-av = "10.0.0"
-mxnet = "1.5.1"
-numpy = "1.24.4"
-scipy = "1.10.1"
-opencv = "4.6.0"
-pillow = "10.0.1"
-ffmpeg = "5.1.2"
-requests = "2.31.0"
-aiofiles = "22.1.0"
-psutil = "5.9.3"
-tqdm = "4.65.0"
-pyyaml = "6.0.1"
-pydantic = "1.10.12"
-uvicorn = "0.17.6"
-rich = "11.2.0"
-cryptography = "41.0.3"
+python == "3.8.19"
+av == "10.0.0"
+mxnet == "1.5.1"
+numpy == "1.24.4"
+scipy == "1.10.1"
+opencv == "4.6.0"
+pillow == "10.0.1"
+ffmpeg == "5.1.2"
+requests == "2.31.0"
+aiofiles == "22.1.0"
+psutil == "5.9.3"
+tqdm == "4.65.0"
+pyyaml == "6.0.1"
+pydantic == "1.10.12"
+uvicorn == "0.17.6"
+rich == "11.2.0"
+cryptography == "41.0.3"
 
 [pypi-dependencies]
 adbutils = "==0.11.0"
@@ -388,7 +382,7 @@ pypresence = "==4.2.1"
 python-dateutil = "==2.9.0.post0"
 pywebio = "==1.6.2"
 retry = "==0.9.2"
-tornado = "6.4"
+tornado == "6.4"
 ua-parser = "==0.18.0"
 uiautomator2 = "==2.16.17"
 uiautomator2cache = "==0.3.0.1"
